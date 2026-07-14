@@ -8,6 +8,7 @@ CONTENTS                                        *codecompanion-rename-contents*
   3. Configuration ........................ |codecompanion-rename-configuration|
   4. Usage ..................................... |codecompanion-rename-usage|
   5. Persistence .............................. |codecompanion-rename-persistence|
+  6. Health check .......................... |codecompanion-rename-checkhealth|
 
 ==============================================================================
 1. INTRODUCTION                                   *codecompanion-rename-intro*
@@ -83,5 +84,19 @@ The path can be overridden with the `data_path` option (see |codecompanion-renam
 Entries older than 90 days (configurable via `ttl_days`) are pruned
 automatically on load. Titles for sessions that no longer appear in the
 server's session list are pruned each time `/resume` is opened.
+
+==============================================================================
+6. HEALTH CHECK                              *codecompanion-rename-checkhealth*
+
+Run the built-in health checker to verify the extension is set up correctly: >vim
+  :checkhealth codecompanion_rename
+<
+The following checks are performed:
+
+- `codecompanion.nvim` is installed
+- The `/rename` slash command is registered (i.e. `setup()` was called)
+- The data directory exists and is writable
+- The data file contains valid JSON (if it exists)
+- Current values of `data_path` and `ttl_days` are reported as info
 
 vim:tw=78:ts=8:ft=help:norl:
