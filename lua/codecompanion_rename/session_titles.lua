@@ -146,6 +146,12 @@ local function reconcile(live_session_ids)
   end
 end
 
+---Return the active configuration values
+---@return {data_path: string, ttl_days: number}
+local function get_config()
+  return { data_path = data_path, ttl_days = TTL_SECONDS / 86400 }
+end
+
 return {
   init = init,
   load_all = load_all,
@@ -153,4 +159,5 @@ return {
   set = set,
   remove = remove,
   reconcile = reconcile,
+  get_config = get_config,
 }
